@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stress Buster - App Screens</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    text-align: center;
+    color: #7c3aed;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+}
+
+h2 {
+    color: #5b21b6;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+}
+
+/* Navigation */
+.screen-nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.screen-nav button {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(124, 58, 237, 0.3);
+}
+
+.screen-nav button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(124, 58, 237, 0.4);
+}
+
+/* Sections */
+.screen-section {
+    display: none;
+}
+
+.screen-section.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Screens Grid */
+.screens-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 380px));
+    gap: 30px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Phone Mockup */
+.phone-mockup {
+    width: 100%;
+    max-width: 380px;
+    background: #1f2937;
+    border-radius: 40px;
+    padding: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 20px;
+    color: #000;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.status-icons {
+    display: flex;
+    gap: 5px;
+}
+
+.screen-content {
+    background: #fff;
+    min-height: 600px;
+    border-radius: 30px;
+    overflow: hidden;
+    position: relative;
+    padding: 20px;
+}
+
+.home-indicator {
+    width: 140px;
+    height: 5px;
+    background: #fff;
+    border-radius: 10px;
+    margin: 10px auto 0;
+}
+
+/* Buttons */
+.btn-primary {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+}
+
+.btn-secondary {
+    width: 100%;
+    padding: 16px;
+    background: white;
+    color: #7c3aed;
+    border: 2px solid #7c3aed;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.btn-secondary:hover {
+    background: #f5f3ff;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 5px 10px;
+    margin-bottom: 15px;
+}
+
+.back-btn.white {
+    color: white;
+}
+
+/* Logo */
+.logo {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.logo-icon {
+    font-size: 60px;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.logo-icon.small {
+    font-size: 40px;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+}
+
+.logo h2 {
+    font-size: 28px;
+    margin-bottom: 0;
+}
+
+.stress {
+    color: #000;
+    font-weight: 700;
+}
+
+.buster {
+    color: #8b5cf6;
+    font-weight: 700;
+}
+
+/* Splash Screen */
+.splash-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(180deg, #fff 0%, #f5f3ff 100%);
+}
+
+.splash-content {
+    padding: 0 20px 40px;
+}
+
+.splash-content h3 {
+    font-size: 32px;
+    color: #000;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.highlight {
+    color: #8b5cf6;
+}
+
+/* Forms */
+.form-container {
+    padding: 20px 0;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #374151;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #8b5cf6;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-top: 3px;
+    cursor: pointer;
+}
+
+.checkbox-group label {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.checkbox-group a {
+    color: #8b5cf6;
+    text-decoration: none;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0;
+    background: white;
+    border-top: 1px solid #e5e7eb;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: #9ca3af;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-item span:first-child {
+    font-size: 24px;
+}
+
+.nav-item.active {
+    color: #8b5cf6;
+}
+
+.pagination-dots {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: #d1d5db;
+    border-radius: 50%;
+}
+
+.dot.active {
+    background: #8b5cf6;
+    width: 24px;
+    border-radius: 4px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .screens-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    .screen-nav {
+        gap: 5px;
+    }
+    
+    .screen-nav button {
+        padding: 10px 16px;
+        font-size: 12px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Stress Buster - Mobile App Screens</h1>
+        <nav class="screen-nav">
+            <button onclick="showSection('login')">Login/Signup</button>
+            <button onclick="showSection('viewer-onboarding')">Viewer Onboarding</button>
+            <button onclick="showSection('creator-onboarding')">Creator Onboarding</button>
+        </nav>
+
+        <!-- Login/Signup Section -->
+        <section id="login" class="screen-section active">
+            <h2>Login/Signup Flow</h2>
+            <div class="screens-grid">
+                <!-- Splash Screen -->
+                <div class="phone-mockup">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <div class="status-icons">
+                            <span>📶</span>
+                            <span>📡</span>
+                            <span>🔋</span>
+                        </div>
+                    </div>
+                    <div class="screen-content splash-screen">
+                        <div class="logo">
+                            <div class="logo-icon">🎭</div>
+                            <h2><span class="stress">STRESS</span> <span class="buster">BUSTER</span></h2>
+                        </div>
+                        <div class="splash-content">
+                            <h3>Escape the Stress.<br><span class="highlight">Enter the Fun.</span></h3>
+                            <button class="btn-primary">Log In</button>
+                            <button class="btn-secondary">Continue as Guest</button>
+                        </div>
+                    </div>
+                    <div class="home-indicator"></div>
+                </div>
+
+                <!-- Log In Screen -->
+                <div class="phone-mockup">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <div class="status-icons">
+                            <span>📶</span>
+                            <span>📡</span>
+                            <span>🔋</span>
+                        </div>
+                    </div>
+                    <div class="screen-content">
+                        <button class="back-btn">←</button>
+                        <div class="form-container">
+                            <div class="logo-icon small">🎭</div>
+                            <h2>Log In or Sign Up</h2>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="text" placeholder="Enter your phone number">
+                            </div>
+                            <div class="form-group">
+                                <label>Referral Code</label>
+                                <input type="text" placeholder="Enter referral code">
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="terms">
+                                <label for="terms">I agree to the <a href="#">terms & conditions</a> and <a href="#">privacy policy</a></label>
+                            </div>
+                            <button class="btn-primary">Send OTP</button>
+                        </div>
+                    </div>
+                    <div class="home-indicator"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Viewer Onboarding Section -->
+        <section id="viewer-onboarding" class="screen-section">
+            <h2>Viewer Onboarding</h2>
+            <div class="screens-grid">
+                <div class="phone-mockup">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <div class="status-icons">
+                            <span>📶</span>
+                            <span>📡</span>
+                            <span>🔋</span>
+                        </div>
+                    </div>
+                    <div class="screen-content">
+                        <h3 style="text-align: center; margin-top: 100px;">Watch Comedy Content</h3>
+                        <p style="text-align: center; color: #6b7280; margin: 20px;">Enjoy a curated stream of light-hearted, funny videos.</p>
+                        <div class="pagination-dots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                        <button class="btn-primary">Next</button>
+                    </div>
+                    <div class="home-indicator"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Creator Onboarding Section -->
+        <section id="creator-onboarding" class="screen-section">
+            <h2>Creator Onboarding</h2>
+            <div class="screens-grid">
+                <div class="phone-mockup">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <div class="status-icons">
+                            <span>📶</span>
+                            <span>📡</span>
+                            <span>🔋</span>
+                        </div>
+                    </div>
+                    <div class="screen-content">
+                        <h3 style="text-align: center; margin-top: 100px;">Create Content That Connects</h3>
+                        <p style="text-align: center; color: #6b7280; margin: 20px;">Share light-hearted, uplifting content and start earning.</p>
+                        <div class="pagination-dots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                        <button class="btn-primary">Next</button>
+                    </div>
+                    <div class="home-indicator"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.screen-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.classList.add('active');
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
